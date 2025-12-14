@@ -131,13 +131,10 @@ if __name__ == "__main__":
         c_base, t0_base = read_tntp_cap_t_0(net_df)
         d_base = read_tntp_od_matrix(TRIPS_FILE)
         
-        print(f"Базовая топология загружена. Узлов: {d_base.shape[0]}")            
+        print(f"Базовая топология загружена. Узлов: {d_base.shape[0]}")           
         
-        d_factor = np.random.uniform(0.9, 1.1, d_base.shape) 
-        c_factor = np.random.uniform(0.9, 1.1, c_base.shape) 
-        
-        D_input = d_base * d_factor
-        C_input = c_base * c_factor
+        D_input = d_base.astype(np.float32)
+        C_input = c_base.astype(np.float32)
         T0_input = t0_base 
 
         print("Запуск ML модели...")
